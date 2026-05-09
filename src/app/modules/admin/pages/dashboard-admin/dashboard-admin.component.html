@@ -1,0 +1,58 @@
+<div class="dashboard flex">
+  <!-- Sidebar -->
+  <div
+    class="sidebar flex flex-column"
+    [ngClass]="{ collapsed: isCollapsed, expanded: isExpanded }"
+    (mouseenter)="expandSidebar()"
+    (mouseleave)="collapseSidebar()"
+  >
+    <div class="logo flex justify-content-center align-items-center w-full">
+      <img src="../../../../../assets/images/logo2.png" alt="logo" />
+    </div>
+
+    <ul class="menu flex-grow-1">
+      <li *ngFor="let item of menuItems">
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <i [class]="item.icon"></i>
+          <span class="label" *ngIf="!isCollapsed || isExpanded">{{
+            item.label
+          }}</span>
+        </a>
+      </li>
+    </ul>
+
+    <button pButton class="signout flex align-items-center" (click)="signOut()">
+      <i class="pi pi-sign-out"></i>
+      <span *ngIf="!isCollapsed || isExpanded">تسجيل الخروج</span>
+    </button>
+  </div>
+
+  <!-- Right side: Navbar + Content -->
+  <div class="main flex-1 flex-column flex flex-col">
+    <!-- Navbar -->
+    <div class="navbar flex justify-content-end align-items-center m-1">
+      <!-- <input type="text" pInputText placeholder="ابحث هنا ..." /> -->
+      <div class="user-info flex align-items-center gap-3">
+        <i class="pi pi-user user-icon"></i>
+        <div class="flex flex-column line-height-1">
+          <span class="user-name font-bold">مرحبًا، {{ userName }}</span>
+          <small class="user-role">{{ userRoleLabel }}</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content flex-1 py-4">
+      <p-toast></p-toast>
+      <p-confirmDialog
+        [style]="{ width: '50vw' }"
+        [baseZIndex]="1000"
+      ></p-confirmDialog>
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

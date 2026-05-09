@@ -1,0 +1,107 @@
+.teachers-carousel {
+  text-align: center;
+  margin-bottom: 100px;
+  h2 {
+    font-size: var(--h1);
+    font-weight: 700;
+    color: var(--primary-focus);
+    margin-bottom: 0.5rem;
+  }
+  .section-divider {
+    height: 3px;
+    width: 100px;
+    margin: 2rem auto;
+    border-radius: 2px;
+    background: linear-gradient(to right, #1ab69d, #66d1c6, #1ab69d);
+  }
+
+  p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--color-text-black);
+    line-height: 1.8;
+    font-size: var(--font-size-large);
+    font-weight: 500;
+  }
+  .teacher-card {
+    border: none;
+    background: #fff;
+    transition: transform 0.3s ease, border 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      border: 1px solid var(--primary-500);
+    }
+
+    .image-wrapper {
+      margin: 0 auto;
+      height: 400px;
+      position: relative;
+      .teacher-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .teacher-experience {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: auto;
+        background: var(--brand-gold);
+        color: var(--dark-ink);
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+    }
+
+    .teacher-name {
+      font-weight: 600;
+      color: var(--primary-focus);
+    }
+
+    .teacher-subject {
+      font-size: var(--font-size-medium);
+      color: #777;
+    }
+    button,
+    .details-btn {
+      background: var(--primary-focus);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--primary-600);
+      }
+    }
+  }
+}
+::ng-deep {
+  .p-carousel-content {
+    direction: ltr !important;
+  }
+  .p-carousel-item {
+    direction: rtl !important;
+  }
+
+  .p-carousel .p-carousel-prev,
+  .p-carousel .p-carousel-next {
+    color: var(--primary-focus);
+    background-color: var(--primary-200);
+    border: 1px solid var(--primary-focus);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+
+  .p-carousel .p-carousel-prev:hover,
+  .p-carousel .p-carousel-next:hover {
+    background-color: var(--primary-focus);
+    color: #fff;
+    transform: scale(1.1);
+  }
+}
